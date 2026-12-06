@@ -1,5 +1,7 @@
 #include "ianvs/node_handle.h"
 
+#include <rclcpp/node.hpp>
+
 #include "ianvs/node_init.h"
 
 namespace ianvs {
@@ -35,6 +37,27 @@ NodeHandle NodeHandle::this_node(const std::string& ns) {
 std::string NodeHandle::resolve_name(const std::string& name, bool is_service) const {
   auto base = node_.get<rclcpp::node_interfaces::NodeBaseInterface>();
   return base->resolve_topic_or_service_name(join_namespace(ns_, name), is_service);
+}
+
+std::string NodeHandle::node_name() const {
+  using rclcpp::node_interfaces::NodeBaseInterface;
+  return node_.get<NodeBaseInterface>()->get_fully_qualified_name();
+}
+
+rclcpp::Logger NodeHandle::logger() const {
+  return node_.get<rclcpp::node_interfaces::NodeLoggingInterface>()->get_logger();
+}
+
+rclcpp::Time NodeHandle::now() const {
+  return node_.get<rclcpp::node_interfaces::NodeClockInterface>()->get_clock()->now();
+}
+
+rclcpp::Clock::SharedPtr NodeHandle::clock() {
+  return node_.get<rclcpp::node_interfaces::NodeClockInterface>()->get_clock();
+}
+
+rclcpp::Clock::ConstSharedPtr NodeHandle::clock() const {
+  return node_.get<rclcpp::node_interfaces::NodeClockInterface>()->get_clock();
 }
 
 }  // namespace ianvs

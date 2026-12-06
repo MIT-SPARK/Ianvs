@@ -103,26 +103,11 @@ class NodeHandle {
 
   std::string resolve_name(const std::string& name, bool is_service) const;
 
-  std::string node_name() const {
-    using rclcpp::node_interfaces::NodeBaseInterface;
-    return node_.get<NodeBaseInterface>()->get_fully_qualified_name();
-  }
-
-  rclcpp::Logger logger() const {
-    return node_.get<rclcpp::node_interfaces::NodeLoggingInterface>()->get_logger();
-  }
-
-  rclcpp::Time now() const {
-    return node_.get<rclcpp::node_interfaces::NodeClockInterface>()->get_clock()->now();
-  }
-
-  rclcpp::Clock::SharedPtr clock() {
-    return node_.get<rclcpp::node_interfaces::NodeClockInterface>()->get_clock();
-  }
-
-  rclcpp::Clock::ConstSharedPtr clock() const {
-    return node_.get<rclcpp::node_interfaces::NodeClockInterface>()->get_clock();
-  }
+  std::string node_name() const;
+  rclcpp::Logger logger() const;
+  rclcpp::Time now() const;
+  rclcpp::Clock::SharedPtr clock();
+  rclcpp::Clock::ConstSharedPtr clock() const;
 
  private:
   NodeInterface node_;
