@@ -48,6 +48,9 @@ struct BagMessage {
 class BagReader {
  public:
   explicit BagReader(const std::filesystem::path& bagpath);
+  ~BagReader();
+  BagReader(BagReader&&) noexcept;
+  BagReader& operator=(BagReader&&) noexcept;
   BagMessage::Ptr next() const;
   size_t message_count() const;
   operator bool() const { return reader_ != nullptr; }

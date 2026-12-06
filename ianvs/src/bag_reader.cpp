@@ -20,6 +20,10 @@ BagReader::BagReader(const std::filesystem::path& bagpath) {
   }
 }
 
+BagReader::~BagReader() = default;
+BagReader::BagReader(BagReader&&) noexcept = default;
+BagReader& BagReader::operator=(BagReader&&) noexcept = default;
+
 BagMessage::Ptr BagReader::next() const {
   while (reader_->has_next()) {
     auto msg = reader_->read_next();
